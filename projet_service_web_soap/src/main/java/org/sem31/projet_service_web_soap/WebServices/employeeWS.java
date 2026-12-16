@@ -74,6 +74,9 @@ public class employeeWS {
 		made.setEmail(emp.getEmail());
 		made.setPassword(emp.getPassword());
 		tagRFID tag=tagrepo.findByTag(emp.getTag());
+		if(tag.getEmp()!=null) {
+			return "Carte RFID réservée";
+		}
 		made.setTag(tag);
 		made.setTel(emp.getTel());
 		employee e= emprepo.save(made);
