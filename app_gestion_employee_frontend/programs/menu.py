@@ -8,9 +8,9 @@ from PIL import Image, ImageTk
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 
 # Chemins des ressources et scripts
-IMAGE_EMPLOYE = os.path.join(BASE_DIR, "ressources", "Wlm_logo-ic.png")
-IMAGE_AFFICHAGE = os.path.join(BASE_DIR, "ressources", "user-account.jpg")
-IMAGE_HISTORIQUE = os.path.join(BASE_DIR, "ressources", "lhistoire.png")
+IMAGE_EMPLOYE = os.path.join(BASE_DIR, "../ressources", "Wlm_logo-ic.png")
+IMAGE_AFFICHAGE = os.path.join(BASE_DIR, "../ressources", "user-account.jpg")
+IMAGE_HISTORIQUE = os.path.join(BASE_DIR, "../ressources", "lhistoire.png")
 
 SCRIPT_AJOUT_EMPLOYEE = os.path.join(BASE_DIR, "code_python_ajout_employee.py")
 SCRIPT_GESTION = os.path.join(BASE_DIR, "gestion_utilisateur.py")
