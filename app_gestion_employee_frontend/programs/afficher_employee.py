@@ -11,7 +11,20 @@ def modifier_employee():
     prenom=entry_prenom.get()
     email=entry_email.get()
     telephone=entry_telephone.get()
-    user={"id":id,"nom":nom,"prenom":prenom,"email":email,"tel":telephone,"etatActif":1}
+    tag_saisi=combo_tag.get()
+    print("mmmmmmmmmmm "+tag_saisi)
+    password=entry_password.get()
+    if not nom or not prenom or not email or not telephone:
+        messagebox.showwarning("Attention", "Veuillez remplir tous les champs.")
+        return
+    tag=utilisateur["tag"]["tag"]
+    print("wiou "+tag)
+    if(tag_saisi!=""):
+        print("tag changé")
+        tag=tag_saisi
+        print(tag)
+    user={"id":id,"nom":nom,"prenom":prenom,"email":email,"tel":telephone,"tag":tag,"password":password}
+    print(user)
     cli=zeep.Client("http://localhost:1001/employee?wsdl")
     si=cli.service
     reponse=si.update(user)
@@ -53,6 +66,25 @@ ttk.Label(form_frame, text="Telephone :").grid(sticky=tk.W, padx=(0, 6), pady=4)
 entry_telephone = ttk.Entry(form_frame)
 entry_telephone.insert(0,utilisateur["tel"])
 entry_telephone.grid(sticky=tk.EW,pady=4)
+ttk.Label(form_frame, text="Password").grid(sticky=tk.W, padx=(0, 6), pady=4)
+entry_password = ttk.Entry(form_frame,font=("Arial", 11))
+entry_password.insert(0,utilisateur["password"])
+entry_password.grid(sticky=tk.EW,pady=4)
+cli=zeep.Client("http://localhost:1002/tagRFID?wsdl")
+si=cli.service
+tags_rfid_data=si.listerTagDispo()
+tags_rfid=[]
+for tag in tags_rfid_data:
+    tags_rfid.append(tag["tag"])
+ttk.Label(form_frame, text="Tag RFID  de l'employee est: "+utilisateur["tag"]["tag"]).grid(sticky=tk.W, padx=(0, 6), pady=4)
+ttk.Label(form_frame, text="Tag RFID :").grid(sticky=tk.W, padx=(0, 6), pady=4)
+combo_tag = ttk.Combobox(
+    form_frame,
+    values=tags_rfid,
+    state="readonly",
+    font=("Arial", 11)
+)
+combo_tag.grid(sticky=tk.EW, pady=(5, 20))
 btn_modifier = ttk.Button(interface_detail, text="Modifier l'employee",command=modifier_employee)
 btn_modifier.pack(side=tk.LEFT, padx=(0, 8))
 btn_supprimer = ttk.Button(interface_detail, text="Supprimer",command=lambda:archiver_employee(utilisateur["id"]))

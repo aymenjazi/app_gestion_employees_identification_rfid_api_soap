@@ -1,6 +1,6 @@
 package org.sem31.projet_service_web_soap.DTOs;
 
-public class employeeDTO {
+public class employeeDTO1 {
 	private String nom;
 	private String prenom;
 	private String email;

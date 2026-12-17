@@ -3,7 +3,8 @@ package org.sem31.projet_service_web_soap.WebServices;
 import java.util.List;
 import java.util.Optional;
 
-import org.sem31.projet_service_web_soap.DTOs.employeeDTO;
+import org.sem31.projet_service_web_soap.DTOs.employeeDTO1;
+import org.sem31.projet_service_web_soap.DTOs.employeeDTO2;
 import org.sem31.projet_service_web_soap.Repositories.employeeRepository;
 import org.sem31.projet_service_web_soap.Repositories.tagRFIDRepository;
 import org.sem31.projet_service_web_soap.entities.employee;
@@ -13,7 +14,7 @@ import org.springframework.stereotype.Component;
 
 import jakarta.jws.WebMethod;
 import jakarta.jws.WebParam;
-import jakarta.jws.WebService;
+import jakarta.jws.WebService; 
 
 @Component
 @WebService
@@ -41,17 +42,27 @@ public class employeeWS {
 		return "Archivage d'employee s'établie avec succés";
 	}
 	@WebMethod
-	public String update(employee emp) {
+	public String update(employeeDTO2 emp) {
 		Optional<employee>op=emprepo.findById(emp.getId());
 		if(op.isEmpty()) {
 			return "Employée inexistant";
 		}
 		employee e=op.get();
 		e.setNom(emp.getNom());
-		e.setPrenom(e.getPrenom());
-		e.setPassword(e.getPassword());
-		e.setEmail(e.getEmail());
-		e.setTel(e.getTel());
+		e.setPrenom(emp.getPrenom());
+		e.setPassword(emp.getPassword());
+		e.setEmail(emp.getEmail());
+		e.setTel(emp.getTel());
+		tagRFID tag=tagrepo.findByTag(emp.getTag());
+		if(tag==null) {
+			return "Tag RFID inexistant";
+		}
+		if(tag.getEmp()!=null) {
+			if(tag.getEmp().getId()!=emp.getId()) {
+			return "Tag RFID reserved by someone";
+			}
+		}
+		e.setTag(tag);
 		employee updated_employee=emprepo.save(e);
 		if(updated_employee==null) {
 			return "Erreur de modification de l'employée";
@@ -59,7 +70,7 @@ public class employeeWS {
 		return "Employée modifié avec succés";
 	}
 	@WebMethod
-	public String insert(@WebParam employeeDTO emp) {
+	public String insert(@WebParam employeeDTO1 emp) {
 		if(emprepo.existsByEmail(emp.getEmail())) {
 			return "adresse email utilisée";
 		}
